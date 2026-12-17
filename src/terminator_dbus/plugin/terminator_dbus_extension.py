@@ -28,15 +28,15 @@ from typing import TYPE_CHECKING, Any, ClassVar
 from uuid import uuid4
 
 import dbus.service
-from gi.repository import Gtk  # ty: ignore[unresolved-import]
-from terminatorlib.factory import Factory  # ty: ignore[unresolved-import]
-from terminatorlib.paned import HPaned, VPaned  # ty: ignore[unresolved-import]
-from terminatorlib.plugin import Plugin  # ty: ignore[unresolved-import]
-from terminatorlib.terminal import Terminal  # ty: ignore[unresolved-import]
-from terminatorlib.terminator import Terminator  # ty: ignore[unresolved-import]
+from gi.repository import Gtk  # ty: ignore[import-not-found]
+from terminatorlib.factory import Factory  # ty: ignore[import-not-found]
+from terminatorlib.paned import HPaned, VPaned  # ty: ignore[import-not-found]
+from terminatorlib.plugin import Plugin  # ty: ignore[import-not-found]
+from terminatorlib.terminal import Terminal  # ty: ignore[import-not-found]
+from terminatorlib.terminator import Terminator  # ty: ignore[import-not-found]
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator, Mapping
+    from collections.abc import Generator, Mapping
 
 AVAILABLE = ["TerminatorDBusExtension"]
 _INTERFACE = "net.tenshu.Terminator2.Extension"
@@ -74,7 +74,7 @@ class _ExtensionService(dbus.service.Object):
         return result
 
     @contextmanager
-    def _launch_options(self, options: Mapping[str, str]) -> Iterator[None]:
+    def _launch_options(self, options: Mapping[str, str]) -> Generator[None]:
         config = self.terminator.config
         original = config.options_get()
         saved = {name: getattr(original, name) for name in ("command", "execute", "working_directory")}
@@ -295,7 +295,7 @@ class _ExtensionService(dbus.service.Object):
             Gtk.main_iteration_do(blocking=False)
 
     @contextmanager
-    def _editing(self, *windows: Any) -> Iterator[None]:
+    def _editing(self, *windows: Any) -> Generator[None]:
         flags = {window: window.set_pos_by_ratio for window in windows}
         for window in flags:
             window.set_pos_by_ratio = True
