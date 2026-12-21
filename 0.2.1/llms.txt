@@ -1,0 +1,11 @@
+# Terminator D-Bus
+
+> Python library to interact with Terminator through D-Bus.
+
+## Usage
+
+- [Overview](<https://pawamoy.github.io/terminator-dbus/0.2.1/index.md>)
+
+## API
+
+- [API reference](<https://pawamoy.github.io/terminator-dbus/0.2.1/reference/api/index.md>)
