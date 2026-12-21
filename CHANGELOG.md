@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 <!-- insertion marker -->
+## [0.2.1](https://github.com/pawamoy/terminator-dbus/releases/tag/0.2.1) - 2026-12-21
+
+<small>[Compare with 0.2.0](https://github.com/pawamoy/terminator-dbus/compare/0.2.0...0.2.1)</small>
+
+### Build
+
+- Increase dbus-python lower bound ([fd1b55f](https://github.com/pawamoy/terminator-dbus/commit/fd1b55f1938a0e0035f2b909b53e455e3192ef03) by Timothée Mazzucotelli).
+
 ## [0.2.0](https://github.com/pawamoy/terminator-dbus/releases/tag/0.2.0) - 2026-10-09
 
 <small>[Compare with 0.1.1](https://github.com/pawamoy/terminator-dbus/compare/0.1.1...0.2.0)</small>
